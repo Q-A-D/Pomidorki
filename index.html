@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍅 Помидорная ферма</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Модальное окно авторизации -->
+<div id="authModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+    <div style="background: white; padding: 30px; border-radius: 15px; width: 90%; max-width: 400px;">
+        <h2 style="text-align: center;">🍅 Вход в ферму</h2>
+        
+        <div id="loginForm">
+            <input type="text" id="loginUsername" placeholder="Имя пользователя" style="width: 100%; padding: 10px; margin: 10px 0; border: 2px solid #4CAF50; border-radius: 5px; box-sizing: border-box;">
+            <input type="password" id="loginPassword" placeholder="Пароль" style="width: 100%; padding: 10px; margin: 10px 0; border: 2px solid #4CAF50; border-radius: 5px; box-sizing: border-box;">
+            <button type="button" onclick="login()" style="width: 100%; padding: 12px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">Войти</button>
+            <p style="text-align: center;">Нет аккаунта? <a href="#" onclick="showRegister(); return false;" style="color: #4CAF50;">Зарегистрироваться</a></p>
+        </div>
+        
+        <div id="registerForm" style="display: none;">
+            <input type="text" id="regUsername" placeholder="Имя пользователя" style="width: 100%; padding: 10px; margin: 10px 0; border: 2px solid #4CAF50; border-radius: 5px; box-sizing: border-box;">
+            <input type="password" id="regPassword" placeholder="Пароль (мин. 6 символов)" style="width: 100%; padding: 10px; margin: 10px 0; border: 2px solid #4CAF50; border-radius: 5px; box-sizing: border-box;">
+            <button type="button" onclick="register()" style="width: 100%; padding: 12px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">Зарегистрироваться</button>
+            <p style="text-align: center;">Уже есть аккаунт? <a href="#" onclick="showLogin(); return false;" style="color: #4CAF50;">Войти</a></p>
+        </div>
+        
+        <div id="authMessage" style="margin-top: 15px; text-align: center; font-weight: bold;"></div>
+    </div>
+</div>
+
+<div class="farm-card">
+    <h1>
+        <span>🌱</span> Ферма <span>🍅</span>
+    </h1>
+
+    <div style="text-align: center; margin: 10px 0;">
+        <span>👨‍🌾 Фермер: <strong><span id="username"></span></strong></span>
+        <button onclick="logout()" style="background: #f44336; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-left: 10px;">Выйти</button>
+    </div>
+
+    <div class="stats">
+        <div>🍅 Урожай: <span id="harvestCount">0</span></div>
+        <div>💧 Поливов: <span id="waterCount">0</span></div>
+    </div>
+
+    <div class="garden-bed">
+        <div class="plant-area" id="plantArea">
+            <div class="plant-emoji" id="plantEmoji">🌾</div>
+            <div class="plant-status" id="plantStatus">Грядка пуста</div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="btn btn-plant" id="plantBtn">🌱 Посадить</button>
+        <button class="btn btn-water" id="waterBtn">💧 Полить</button>
+        <button class="btn btn-harvest" id="harvestBtn" disabled>🌿 Собрать</button>
+    </div>
+
+    <div class="footer">
+        <span class="watering-can">🚜</span>
+        <button class="btn btn-save" onclick="saveGame()" style="background: #2196F3; color: white;">💾 Сохранить</button>
+    </div>
+    
+    <div id="saveMessage" style="text-align: center; margin-top: 10px; font-weight: bold;"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
